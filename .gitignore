@@ -32,3 +32,12 @@ bin-release/
 *.log
 *.tmp
 *.bak
+
+# Release files intentionally tracked for out-of-the-box use.
+# Keep this list narrow: old PrinterRepair binaries and ad-hoc ZIPs stay ignored.
+!/dist/
+/dist/*
+!/dist/ITDesktopToolbox.exe
+!/dist/ITDesktopToolbox.exe.sha256
+!/dist/network-targets.ini
+!/dist/ITDesktopToolbox-deploy.zip

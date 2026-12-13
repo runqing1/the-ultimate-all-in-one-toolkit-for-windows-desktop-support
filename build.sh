@@ -7,6 +7,7 @@ DIST_DIR="$ROOT/dist"
 CC="${CC:-i686-w64-mingw32-gcc}"
 WINDRES="${WINDRES:-i686-w64-mingw32-windres}"
 NATIVE_CC="${NATIVE_CC:-cc}"
+STRIP="${STRIP:-i686-w64-mingw32-strip}"
 
 mkdir -p "$BUILD_DIR" "$DIST_DIR"
 
@@ -43,8 +44,11 @@ mkdir -p "$BUILD_DIR" "$DIST_DIR"
     -lcomdlg32 -lwinspool -lnetapi32 -lole32 -lsetupapi -lwtsapi32 \
     -lws2_32 -liphlpapi -lwinhttp -ldnsapi
 
-i686-w64-mingw32-strip "$DIST_DIR/ITDesktopToolbox.exe"
-sha256sum "$DIST_DIR/ITDesktopToolbox.exe" > "$DIST_DIR/ITDesktopToolbox.exe.sha256"
+"$STRIP" "$DIST_DIR/ITDesktopToolbox.exe"
+(
+    cd "$DIST_DIR"
+    sha256sum ITDesktopToolbox.exe > ITDesktopToolbox.exe.sha256
+)
 cp "$ROOT/network-targets.ini" "$DIST_DIR/network-targets.ini"
 ls -lh "$DIST_DIR/ITDesktopToolbox.exe"
 cat "$DIST_DIR/ITDesktopToolbox.exe.sha256"
