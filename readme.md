@@ -1005,6 +1005,27 @@ EXE 有内置默认目标；INI 用于增加公司同网段、其他楼层、内
 
 ---
 
-## 23. 许可证
+## 23. GitHub 与 Gitee 同步
+
+- GitHub：<https://github.com/runqing1/the-ultimate-all-in-one-toolkit-for-windows-desktop-support>
+- Gitee：<https://gitee.com/li-run-qing/the-ultimate-all-in-one-toolkit-for-windows-desktop-support>
+
+GitHub 工作流 `.github/workflows/sync-gitee.yml` 会在 GitHub `main` 收到推送后，把**完整文件树**同步到 Gitee `main`；也可以在 GitHub Actions 页面手动运行 `Sync main to Gitee`。
+
+首次启用需要仓库管理员在 GitHub 的 **Settings → Secrets and variables → Actions** 中添加：
+
+```text
+Name:  GITEE_TOKEN
+Value: 具有 projects 权限的 Gitee 私人令牌
+```
+
+- 不要把令牌写入源码、INI、Git 远程 URL 或本 README；
+- 未配置 `GITEE_TOKEN` 时，工作流会明确提示并跳过，不会误报同步成功；
+- 同步任务保留 Gitee 的 Git 历史，只增删 / 更新文件，并在有变化时创建 `sync: GitHub <sha>` 提交；
+- 如果 Gitee 上存在 GitHub 没有的独立修改，`git push` 会因非快进而失败，**不会强制覆盖**。此时应先把 Gitee 的修改合并到 GitHub，或由开发者确认后处理；
+- 由于当前 GitHub 仓库与 Gitee 仓库的 Git 对象哈希格式不同（前者 SHA-256、后者 SHA-1），两端提交 SHA 不保证相同；同步以文件内容为准，不以提交 SHA 相同作为完成标准；
+- EXE、ZIP 等二进制文件也会随文件树同步。GitHub Release / Gitee Release、Issue、PR 和 Star 不在此同步范围内。
+
+## 24. 许可证
 
 仓库保留 Apache License 2.0，详见 [LICENSE](LICENSE)。源码、文档和内部发布包的使用还应遵守所在单位的软件管理与信息安全规定。
