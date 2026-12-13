@@ -517,7 +517,7 @@ DNS：
 
 ```text
 .
-├── read.md                     # 本文档
+├── readme.md                   # 本文档（Gitee 首页 README）
 ├── LICENSE                     # 远端仓库原有 Apache-2.0 许可证
 ├── .gitignore                  # 忽略 build/dist、二进制和临时文件
 ├── build.sh                    # Linux + MinGW 构建与策略测试
@@ -1206,9 +1206,9 @@ ICMP、DNS、TCP、TLS、HTTP、代理和网站策略是不同层次。公网 IP
 
 `.gitignore` 已忽略 `build/`、`dist/`、EXE、ZIP、SHA256 等可再生成产物。源码可通过 `build.sh` 重建；正式 EXE / 部署包应通过 Releases 或单位受控分发渠道保存，并核对 SHA-256。
 
-### Q10：`read.md` 为什么不是 `README.md`？
+### Q10：为什么文件名是 `readme.md`？
 
-按本次要求使用小写 `read.md`。部分 Git 平台可能不会自动把它识别为仓库首页 README，但文件内容可正常阅读；若以后需要平台自动展示，可再调整文件名或增加指向本文档的 `README.md`。
+`readme.md` 是 Gitee 可自动识别的 README 文件名之一，打开仓库首页即可展示本文档。文件名全部小写，便于在 Linux、Windows 和 Git 之间保持一致。
 
 ---
 
