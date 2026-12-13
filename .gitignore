@@ -40,4 +40,5 @@ bin-release/
 !/dist/ITDesktopToolbox.exe
 !/dist/ITDesktopToolbox.exe.sha256
 !/dist/network-targets.ini
+!/dist/projector-targets.ini
 !/dist/ITDesktopToolbox-deploy.zip

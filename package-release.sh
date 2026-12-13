@@ -14,7 +14,7 @@ sed -i 's#](dist/#](#g' "$README_COPY"
 
 rm -f ITDesktopToolbox-deploy.zip
 zip -q -j ITDesktopToolbox-deploy.zip \
-    ITDesktopToolbox.exe network-targets.ini readme.md
+    ITDesktopToolbox.exe network-targets.ini projector-targets.ini readme.md
 rm -f "$README_COPY"
 
 unzip -l ITDesktopToolbox-deploy.zip
